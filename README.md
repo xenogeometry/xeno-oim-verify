@@ -1,6 +1,7 @@
 # XenoGeometry 5D — Black-Box Ising / Max-Cut Verification Kit
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25648226.svg)](https://doi.org/10.5281/zenodo.25648226)  
+**Preprint PDF (1-Click Download):** [Download `Zenodo_Verification_Note.pdf` (Zenodo)](https://zenodo.org/records/25648226/files/Zenodo_Verification_Note.pdf?download=1) | **Permanent DOI:** [https://doi.org/10.5281/zenodo.25648226](https://doi.org/10.5281/zenodo.25648226)  
 **Author:** Jimmy Williams (Independent Researcher, New York, NY) | **Contact:** `messagejimmywilliams@gmail.com`  
 **Intellectual Property:** **Patent Pending** — 3 U.S. Provisional Patent Applications filed Dec. 2026 (Sole Inventor: Jimmy Williams).
 
