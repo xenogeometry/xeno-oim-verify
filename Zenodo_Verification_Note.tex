@@ -1,9 +1,10 @@
 \documentclass[10pt,letterpaper]{article}
-\setlength{\oddsidemargin}{-0.2in}
-\setlength{\evensidemargin}{-0.2in}
-\setlength{\textwidth}{6.9in}
+\setlength{\oddsidemargin}{-0.25in}
+\setlength{\evensidemargin}{-0.25in}
+\setlength{\textwidth}{7.0in}
 \setlength{\topmargin}{-0.45in}
 \setlength{\textheight}{9.1in}
+\setlength{\emergencystretch}{1em}
 \usepackage{booktabs}
 \usepackage{amsmath}
 \usepackage{hyperref}
@@ -26,7 +27,7 @@
 \noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
 \textbf{Statutory Classification Notice (35 U.S.C. \S\,112(a)):} All benchmark results, wall-clock timings, throughput figures, and spin bitstrings herein are \emph{Deterministic Offline GPU Coupled-Oscillator Simulations} (NOT quantum hardware measurements and NOT physical bench data). \textbf{Patent Pending:} 3 U.S. Provisional Patent Applications filed December 2026 (Sole Inventor: Jimmy Williams). Public verification kit: \url{https://github.com/xenogeometry/xeno-oim-verify}.}}
 
-\section{Scope, Black-Box Verification Posture, Non-Disclosure \& Core Claims}
+\section{\raggedright Scope, Black-Box Verification Posture, Non-Disclosure \& Core Claims}
 This note documents an independently auditable black-box empirical verification package for the XenoGeometry 5D sparse Ising / Max-Cut GPU solver across Stanford Gset instances ($N = 7{,}000$--$20{,}000$), synthetic structured sparse graphs ($N = 4{,}000$), and a $1{,}000{,}000$-node sparse toroidal lattice. Proprietary GPU compute kernels, executables, update equations, internal escape/crossover rules, and hyperparameter schedules are withheld as trade secrets and pending patent subject matter; verification rests solely on externally checkable outputs (bitstrings, cuts, Ising energies, fixed-budget wall times, deterministic \texttt{SHA-256} digests, and exact global-$\pi$ gauge invariance).
 
 \section{Multi-Seed $\text{TTT}_{99}$ Shootout \& 9-Topology Operating Boundary Map}
@@ -34,7 +35,7 @@ This note documents an independently auditable black-box empirical verification 
 
 \begin{table}[htbp]
 \centering
-\scriptsize
+\begingroup\setlength{\tabcolsep}{3.5pt}\scriptsize
 \caption{1$\times$ RTX 5090 \texttt{G81} ($N=20{,}000$, $|E|=40{,}000$) 10-Seed Same-Silicon Matched-ESR Shootout ($367.1$B ESR, Seeds \texttt{20261224..20261233}).}
 \label{tab:ttt99}
 \begin{tabular}{lrrrrrr}
@@ -45,11 +46,12 @@ XenoGeometry 5D (Baseline) & 14,024.00 (14,016/14,032) & +0.0 & 19.522 & 10/10 (
 Goto et al. (2021) CUDA Ref & 13,941.20 (13,938/13,944) & N/A & 10.534 & 0/10 (unreached) & 0/10 (unreached) & 0/10 (unreached) \\
 \bottomrule
 \end{tabular}
+\endgroup
 \end{table}
 
 \begin{table}[htbp]
 \centering
-\scriptsize
+\begingroup\setlength{\tabcolsep}{2.2pt}\scriptsize
 \caption{1$\times$ RTX 5090 \& 1$\times$ RTX PRO 4500 9-Topology Operating Boundary Map (5 Seeds, $512\text{R}\times 120\text{C}$, Matched ESR). XenoGeometry 5D produced identical cuts across both Blackwell SKUs on all 45/45 trials (45/45 Global-$\pi$ pass).}
 \label{tab:topo}
 \begin{tabular}{lrrrrrrrl}
@@ -67,6 +69,7 @@ Graph & $N / |E|$ & Perc. & Xeno Mean & Xeno s (5090/4500) & Goto Mean & Goto s 
 \texttt{SYNTH\_CHIPROUTE\_4K} & 4,000/13,000 & 46.65\% & 3,753.60 & 3.954/5.240 & 3,782.80 & 0.588/0.811 & -29.20 & Perc. / Goto Adv. \\
 \bottomrule
 \end{tabular}
+\endgroup
 \end{table}
 
 \section{Fixed-Budget 4$\times$ Blackwell Scaling \& Phase 2 Hybrid A/B Ablation}
@@ -112,7 +115,9 @@ Graph & Hom Mean (Max) & Hom s & Hyb Mean (Max) & Hyb s & $\Delta$ (Hyb $-$ Hom)
 \end{table}
 
 \section{Independent Bitstring Verification, SHA-256 Receipts \& Global-$\pi$ Invariance}
-Because the 4$\times$ cloud runs persisted cryptographic state \texttt{SHA-256} digests rather than raw spin dumps, this package provides two transparently labeled local GPU spin bitstrings (\texttt{local\_GTX1660Ti}) verifiable offline via \texttt{verify\_cuts.py} (0 cut error). Local \texttt{G81} ($14{,}012$) reproduces the locked Gate~A digest \texttt{dcaf6059bd6c9e9d964deddc9fa2eb43cce50056e1fc9ba4c61192b976b802e4} with exact $0.00$ Global-$\pi$ delta.
+Because the 4$\times$ cloud runs persisted cryptographic state \texttt{SHA-256} digests rather than raw spin dumps, this package provides two transparently labeled local GPU spin bitstrings (\texttt{local\_GTX1660Ti}) verifiable offline via \texttt{verify\_cuts.py} (0 cut error). Local \texttt{G81} ($14{,}012$) reproduces the locked Gate~A digest\newline
+\texttt{\scriptsize dcaf6059bd6c9e9d964deddc9fa2eb43cce50056e1fc9ba4c61192b976b802e4}\newline
+with exact $0.00$ Global-$\pi$ delta.
 
 \begin{table}[htbp]
 \centering

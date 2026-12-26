@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you reference these verification receipts or client-blinding tools, please cite this release."
 title: "XenoGeometry 5D Sparse Ising / Max-Cut Solver: Black-Box Verification Note, Operating-Boundary Map & Client-Blinded Evaluation Protocol"
-version: "v1.0.0"
+version: "v1.0.1"
 date-released: "2026-12-25"
 doi: "10.5281/zenodo.25648226"
 repository-code: "https://github.com/xenogeometry/xeno-oim-verify"
