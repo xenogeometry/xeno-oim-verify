@@ -1,0 +1,139 @@
+\documentclass[10pt,letterpaper]{article}
+\setlength{\oddsidemargin}{-0.2in}
+\setlength{\evensidemargin}{-0.2in}
+\setlength{\textwidth}{6.9in}
+\setlength{\topmargin}{-0.45in}
+\setlength{\textheight}{9.1in}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  urlcolor=blue,
+  pdftitle={XenoGeometry 5D Black-Box Verification Note},
+  pdfauthor={Jimmy Williams}
+}
+
+\title{\textbf{XenoGeometry 5D Sparse Ising / Max-Cut Solver: Black-Box Verification Note, Operating-Boundary Map \& Client-Blinded Evaluation Protocol}}
+\author{Jimmy Williams\\ Independent Researcher, New York, NY\\ \texttt{messagejimmywilliams@gmail.com}}
+\date{2026-12-25 \quad | \quad Version v1.0.0 \quad | \quad Zenodo DOI: \texttt{10.5281/zenodo.25648226}}
+
+\begin{document}
+\maketitle
+
+\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+\textbf{Statutory Classification Notice (35 U.S.C. \S\,112(a)):} All benchmark results, wall-clock timings, throughput figures, and spin bitstrings herein are \emph{Deterministic Offline GPU Coupled-Oscillator Simulations} (NOT quantum hardware measurements and NOT physical bench data). \textbf{Patent Pending:} 3 U.S. Provisional Patent Applications filed December 2026 (Sole Inventor: Jimmy Williams). Public verification kit: \url{https://github.com/xenogeometry/xeno-oim-verify}.}}
+
+\section{Scope, Black-Box Verification Posture, Non-Disclosure \& Core Claims}
+This note documents an independently auditable black-box empirical verification package for the XenoGeometry 5D sparse Ising / Max-Cut GPU solver across Stanford Gset instances ($N = 7{,}000$--$20{,}000$), synthetic structured sparse graphs ($N = 4{,}000$), and a $1{,}000{,}000$-node sparse toroidal lattice. Proprietary GPU compute kernels, executables, update equations, internal escape/crossover rules, and hyperparameter schedules are withheld as trade secrets and pending patent subject matter; verification rests solely on externally checkable outputs (bitstrings, cuts, Ising energies, fixed-budget wall times, deterministic \texttt{SHA-256} digests, and exact global-$\pi$ gauge invariance).
+
+\section{Multi-Seed $\text{TTT}_{99}$ Shootout \& 9-Topology Operating Boundary Map}
+\noindent\textbf{Conservative Fixed-Cycle $\text{TTT}_{99}$ Methodology:} All $\text{TTT}_{99}$ figures in Table~\ref{tab:ttt99} use the \emph{full fixed-cycle runtime} $T_{\text{run}}$ with \textbf{no early-exit stopping}: $\text{TTT}_{99} = T_{\text{run}} \cdot \ln(0.01) / \ln(1 - p)$ (or $T_{\text{run}}$ when $p = 1$). Because \texttt{G81} already crosses $99.0\%$ of the $14{,}030$ reference cut at cycle $C4$ and $99.5\%$ at $C10$--$C33$ (of $200$ total cycles), these values are strict conservative upper bounds.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{1$\times$ RTX 5090 \texttt{G81} ($N=20{,}000$, $|E|=40{,}000$) 10-Seed Same-Silicon Matched-ESR Shootout ($367.1$B ESR, Seeds \texttt{20261224..20261233}).}
+\label{tab:ttt99}
+\begin{tabular}{lrrrrrr}
+\toprule
+Engine (1$\times$ RTX 5090) & Mean Cut (Min/Max) & +1-Flip & Wall (s) & $\ge 13{,}992$ ($\text{TTT}_{99}$) & $\ge 14{,}020$ ($\text{TTT}_{99}$) & $\ge 14{,}028$ ($\text{TTT}_{99}$) \\
+\midrule
+XenoGeometry 5D (Baseline) & 14,024.00 (14,016/14,032) & +0.0 & 19.522 & 10/10 (19.522\,s) & 8/10 (55.859\,s) & 1/10 (853.271\,s) \\
+Goto et al. (2021) CUDA Ref & 13,941.20 (13,938/13,944) & N/A & 10.534 & 0/10 (unreached) & 0/10 (unreached) & 0/10 (unreached) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{1$\times$ RTX 5090 \& 1$\times$ RTX PRO 4500 9-Topology Operating Boundary Map (5 Seeds, $512\text{R}\times 120\text{C}$, Matched ESR). XenoGeometry 5D produced identical cuts across both Blackwell SKUs on all 45/45 trials (45/45 Global-$\pi$ pass).}
+\label{tab:topo}
+\begin{tabular}{lrrrrrrrl}
+\toprule
+Graph & $N / |E|$ & Perc. & Xeno Mean & Xeno s (5090/4500) & Goto Mean & Goto s (5090/4500) & $\Delta$ & Regime \\
+\midrule
+\texttt{G67} & 10,000/20,000 & 32.46\% & 6,937.20 & 4.399/6.019 & 6,898.40 & 1.003/2.230 & +38.80 & Sub-Perc. Win (5/5) \\
+\texttt{G64} & 7,000/41,459 & 46.95\% & 8,599.80 & 14.219/18.641 & 8,711.00 & 0.758/1.488 & -111.20 & Perc. / Goto Adv. \\
+\texttt{G60} & 7,000/17,148 & 46.65\% & 14,110.40 & 5.852/8.050 & 14,157.40 & 0.626/1.314 & -47.00 & Perc. / Goto Adv. \\
+\texttt{G61} & 7,000/17,148 & 47.05\% & 5,723.80 & 5.825/8.039 & 5,780.40 & 0.627/1.319 & -56.60 & Perc. / Goto Adv. \\
+\texttt{G70} & 10,000/9,999 & 34.20\% & 9,557.00 & 3.730/4.872 & 9,447.80 & 0.911/2.137 & +109.20 & Sub-Perc. Win (5/5) \\
+\texttt{G72} & 10,000/20,000 & 32.09\% & 6,988.80 & 4.385/5.994 & 6,950.80 & 1.001/2.229 & +38.00 & Sub-Perc. Win (5/5) \\
+\texttt{G77} & 14,000/28,000 & 31.58\% & 9,912.00 & 5.785/7.930 & 9,863.60 & 1.597/4.027 & +48.40 & Sub-Perc. Win (5/5) \\
+\texttt{SYNTH\_POWERGRID\_4K} & 4,000/9,600 & 47.16\% & 5,332.40 & 3.184/4.231 & 5,340.20 & 0.567/0.813 & -7.80 & Perc. / Goto Adv. \\
+\texttt{SYNTH\_CHIPROUTE\_4K} & 4,000/13,000 & 46.65\% & 3,753.60 & 3.954/5.240 & 3,782.80 & 0.588/0.811 & -29.20 & Perc. / Goto Adv. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Fixed-Budget 4$\times$ Blackwell Scaling \& Phase 2 Hybrid A/B Ablation}
+\noindent\textbf{Strict Statistical Separation:} Table~\ref{tab:scale} reports single-seed ($N=1$, seed \texttt{20261224}) fixed-budget weak scaling and throughput (never statistical $\text{TTT}_{99}$). Table~\ref{tab:hybrid} reports a 3-seed ($N=3$) 4$\times$ RTX PRO 4500 A/B ablation with no 4$\times$-scaled Goto baseline.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Fixed-Budget Multi-GPU Weak Scaling \& Throughput ($N=1$, Seed \texttt{20261224}). 4$\times$ RTX 5090 and 4$\times$ RTX PRO 4500 match bit-for-bit (identical \texttt{SHA-256}) across all three workloads.}
+\label{tab:scale}
+\begin{tabular}{lllrrrrl}
+\toprule
+Cluster SKU & Graph & Config & Raw Cut (+1F) & Wall (s) & E2E (ps/esr) & $C_{99.0}/C_{99.5}$ & State SHA-256 \\
+\midrule
+1x RTX 5090 & G81 (20k) & 1,024R$\times$200C & 14,026 (+0) & 19.568 & 53.30 & C4/C33 & \texttt{8ed2a0b838d9} \\
+2x RTX 5090 & G81 (20k) & 2,048R$\times$200C & 14,032 (+0) & 19.917 & 27.13 & C4/C10 & \texttt{7c039f972824} \\
+4x RTX 5090 & G81 (20k) & 4,096R$\times$200C & 14,040 (+0) & 19.901 & 13.55 & C4/C10 & \texttt{c28895dcd2d2} \\
+4x RTX 5090 & G67 (10k) & 4,096R$\times$200C & 6,944 (+0) & 11.730 & 15.98 & C4/C7 & \texttt{d3b34b376c2a} \\
+4x RTX 5090 & Torus-1M (1M) & 1,024R$\times$40C & 696,568 (+2) & 108.414 & 12.83 & N/A & \texttt{b70f967068f0} \\
+4x RTX PRO 4500 & G81 (20k) & 4,096R$\times$200C & 14,040 (+0) & 27.480 & 18.71 & C4/C10 & \texttt{c28895dcd2d2} \\
+4x RTX PRO 4500 & G67 (10k) & 4,096R$\times$200C & 6,944 (+0) & 15.324 & 20.87 & C4/C7 & \texttt{d3b34b376c2a} \\
+4x RTX PRO 4500 & Torus-1M (1M) & 1,024R$\times$40C & 696,568 (+2) & 164.641 & 19.49 & N/A & \texttt{b70f967068f0} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Phase 2 Adaptive Hybrid Mode 4$\times$ RTX PRO 4500 A/B Ablation ($N=3$ Seeds, $2{,}048\text{R}\times 120\text{C}$). Sub-percolating controls \texttt{G81} ($14{,}040$) and \texttt{G67} ($6{,}944$) preserve 100\% bit-exact parity.}
+\label{tab:hybrid}
+\begin{tabular}{lrrrrrc}
+\toprule
+Graph & Hom Mean (Max) & Hom s & Hyb Mean (Max) & Hyb s & $\Delta$ (Hyb $-$ Hom) & Global-$\pi$ \\
+\midrule
+\texttt{G64} & 8,621.67 (8,625) & 19.545 & 8,656.33 (8,674) & 20.586 & +34.67 & 3/3 \\
+\texttt{G60} & 14,133.33 (14,139) & 8.252 & 14,142.67 (14,157) & 8.459 & +9.33 & 3/3 \\
+\texttt{G61} & 5,746.67 (5,760) & 8.284 & 5,742.33 (5,747) & 8.509 & -4.33 & 3/3 \\
+\texttt{synth\_powergrid\_4k} & 5,344.00 (5,348) & 4.300 & 5,345.67 (5,351) & 4.278 & +1.67 & 3/3 \\
+\texttt{synth\_chiproute\_4k} & 3,764.67 (3,772) & 5.376 & 3,763.00 (3,768) & 5.588 & -1.67 & 3/3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Independent Bitstring Verification, SHA-256 Receipts \& Global-$\pi$ Invariance}
+Because the 4$\times$ cloud runs persisted cryptographic state \texttt{SHA-256} digests rather than raw spin dumps, this package provides two transparently labeled local GPU spin bitstrings (\texttt{local\_GTX1660Ti}) verifiable offline via \texttt{verify\_cuts.py} (0 cut error). Local \texttt{G81} ($14{,}012$) reproduces the locked Gate~A digest \texttt{dcaf6059bd6c9e9d964deddc9fa2eb43cce50056e1fc9ba4c61192b976b802e4} with exact $0.00$ Global-$\pi$ delta.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Publicly Verifiable Spin Bitstrings Included in \texttt{bitstrings/} (Local NVIDIA GeForce GTX 1660 Ti, Exact 0.00 Global-$\pi$ Verified).}
+\label{tab:bitstrings}
+\begin{tabular}{llrrl}
+\toprule
+Bitstring File & Graph & Max-Cut & Ising Energy & Bitstring SHA-256 \\
+\midrule
+\texttt{G81\_local\_GTX1660Ti\_cut14012.spins.txt} & G81 & 14,012 & 27,990 & \texttt{a71433807b6249ba...} \\
+\texttt{G67\_local\_GTX1660Ti\_cut6932.spins.txt} & G67 & 6,932 & 14,006 & \texttt{353331179d7d4a29...} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Client-Side Blinded-Graph Evaluation Protocol}
+The accompanying pure-Python stdlib package (\texttt{blind\_eval/blind\_graph.py}) applies an OS-CSPRNG vertex permutation $\pi$ and local $\mathbf{Z}_2$ gauge $\sigma \in \{-1,+1\}^N$ locally on the evaluator's air-gapped workstation. Verified end-to-end round-trips achieve exact $0.00 / 0.00$ Max-Cut and Ising energy parity on \texttt{G67} ($6{,}932.0$) and weighted \texttt{synth\_powergrid\_4k} ($5{,}323.0$), while $8/8$ adversarial server-side attacks (replay, expiration, signature tamper, mode/replica escalation, oversize $N$, weight overflow, malformed input) are rejected fail-closed with zero GPU execution.
+
+\noindent\textbf{Candid Blinding Scope \& ZDR Posture:} Local signed-graph switching isomorphism completely erases vertex IDs, netlist labels, physical coordinates, edge ordering, non-frustrated edge signs, and spin polarities, while preserving $(N, |E|)$, degree sequence, unlabeled adjacency structure up to isomorphism, unsigned weight magnitudes $|w|$, and frustrated cycle parities. Production evaluations execute in volatile RAM-only (\texttt{tmpfs}) directories; local single-node demonstrations perform best-effort logical zero-overwrite and unlink (acknowledging NVMe/SSD wear-leveling). Topology-classified or regulated workloads (ITAR/EAR/classified/PII/PHI) are excluded from software blinding and upgrade to Hardware-Attested Confidential GPU (TEE) or On-Premise Sealed Appliance deployment.
+
+\noindent\textbf{Evaluation Notice \& Contact:} All tools and receipts are provided AS-IS with \$0.00 maximum liability; evaluators warrant zero ITAR/EAR/classified/PII/PHI data; solver IP and anti-probing restrictions apply (3 U.S. Provisionals filed Dec.\ 2026); all outputs are offline GPU simulations per 35 U.S.C.\ \S\,112(a). Request a single-use evaluation token at \texttt{messagejimmywilliams@gmail.com} or via \url{https://github.com/xenogeometry/xeno-oim-verify}.
+
+\end{document}

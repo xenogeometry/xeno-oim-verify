@@ -1,0 +1,55 @@
+XENOGEOMETRY 5D — BLIND-GRAPH EVALUATION TERMS & MUTUAL NON-DISCLOSURE NOTICE (v1.0)
+Effective Date: December 25, 2026
+Owner / Licensor: Jimmy Williams (Sole Inventor, New York, NY)
+
+1. EVALUATION-ONLY LICENSE & SINGLE-USE ZDR TOKENS
+Access to the XenoGeometry 5D Blind-Graph Evaluation service is granted strictly for
+non-commercial technical benchmarking using single-use, time-expiring, cryptographically
+signed evaluation tokens. Each token binds maximum graph dimensions (N, |E|), replica and
+cycle limits, and authorized solver modes. No production, commercial, or redistribution
+rights are granted absent a separate executed commercial license agreement.
+
+2. ZERO BINARY TRANSFER & RESERVATION OF INTELLECTUAL PROPERTY
+Only the open-source client blinding utility (blind_graph.py) and accompanying evaluation
+documentation are delivered to Evaluator. No solver binaries, compute shaders, kernels, or
+server-side source code are transferred or licensed. All right, title, and interest in the
+XenoGeometry 5D solver architecture—including Patent Pending subject matter covered by three
+(3) U.S. Provisional Patent Applications filed in December 2026 by Jimmy Williams—remain
+the exclusive property of Owner. Evaluator shall not attempt to reverse-engineer, probe
+for internal solver parameters or thresholds, perform automated oracle extraction beyond
+authorized single-use tokens, or redistribute evaluation tools or receipts.
+
+3. BLINDING SCOPE, ZERO-DATA-RETENTION (ZDR) HANDLING & DATA COMPLIANCE WARRANTY
+(a) Cryptographic Blinding Scope: Evaluator acknowledges that local vertex-permutation and
+local Z2 gauge blinding (blind_graph.py) erases vertex IDs, netlist labels, physical
+coordinates, edge ordering, local spin polarities, and non-frustrated edge signs, while
+preserving unlabeled graph topology (up to isomorphism), (N, |E|), degree sequence, unsigned
+edge weight magnitudes |w|, and cycle frustration parities. Evaluator must keep
+secret_key.json strictly local and air-gapped.
+(b) Ephemeral ZDR Handling: Production cloud evaluations execute inside volatile RAM-only
+(tmpfs) ephemeral directories purged immediately upon job completion or error; local
+single-node demonstrations perform best-effort logical zero-overwrite (0x00) and unlink
+prior to process exit (subject to underlying OS/SSD wear-leveling behavior).
+(c) Regulated Data Exclusion Warranty: Evaluator represents and warrants that it holds all
+necessary rights to submit the blinded graph and SHALL NOT submit ITAR-controlled,
+EAR-controlled, classified government, PII, PHI, or export-restricted data through the
+standard software-blinded evaluation tier. Regulated or topology-classified workloads
+require a separately executed agreement for Hardware-Attested Confidential GPU (TEE) or
+On-Premise Sealed Appliance deployment.
+
+4. STATUTORY SIMULATION CLASSIFICATION (35 U.S.C. § 112(a))
+Evaluator acknowledges that all evaluation outputs, cut scores, timings, and verification
+receipts are Deterministic Offline GPU Coupled-Oscillator (OIM) Sparse Graph Simulations
+and are NOT quantum hardware measurements and NOT physical laboratory bench data.
+
+5. AS-IS DISCLAIMER & LIMITATION OF LIABILITY
+ALL EVALUATION TOOLS, RECEIPTS, AND SPIN ASSIGNMENTS ARE PROVIDED "AS IS" AND "AS
+AVAILABLE" WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, OR NON-INFRINGEMENT. OWNER SHALL NOT BE
+LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR EXEMPLARY DAMAGES
+ARISING FROM EVALUATION USE OR RELIANCE ON BENCHMARK OUTPUTS IN DOWNSTREAM ENGINEERING,
+FINANCIAL, OR SAFETY-CRITICAL DECISIONS. OWNER'S MAXIMUM AGGREGATE LIABILITY FOR ANY
+UNPAID EVALUATION SHALL NOT EXCEED ZERO DOLLARS ($0.00).
+
+By generating a blinded graph, submitting an evaluation token, or using any output receipt,
+Evaluator agrees to these Evaluation Terms.

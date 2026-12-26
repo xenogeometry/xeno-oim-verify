@@ -1,0 +1,45 @@
+XENOGEOMETRY 5D — PUBLIC VERIFICATION KIT LICENSE & EVALUATION NOTICE (v1.0.0)
+Effective Date: December 25, 2026
+Owner / Sole Inventor: Jimmy Williams (Independent Researcher, New York, NY) | Contact: messagejimmywilliams@gmail.com
+Repository: https://github.com/xenogeometry/xeno-oim-verify
+
+PART A — OPEN VERIFICATION SCRIPTS (MIT LICENSE)
+Copyright (c) 2026 Jimmy Williams
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of the
+open client-side verification scripts in this package (`verify_cuts.py` and
+`blind_eval/blind_graph.py`) to inspect, run, and audit them for independent benchmark
+verification, subject to the following copyright notice and the mandatory Evaluation
+Terms in Part B below. No license—express, implied, or by estoppel—is granted to any
+proprietary XenoGeometry 5D solver binary, compute shader, kernel, or pending patent claim.
+
+PART B — MANDATORY EVALUATION & LEGAL CLAUSES
+
+1. AS-IS DISCLAIMER & $0.00 LIABILITY CAP
+ALL VERIFICATION SCRIPTS, BITSTRINGS, RECEIPTS, DOCUMENTATION, AND UNPAID BLINDED
+EVALUATION OUTPUTS ARE PROVIDED "AS IS" AND "AS AVAILABLE" WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR
+PURPOSE, OR NON-INFRINGEMENT. OWNER SHALL NOT BE LIABLE FOR ANY DIRECT, INDIRECT,
+INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR EXEMPLARY DAMAGES ARISING FROM USE OR RELIANCE ON
+BENCHMARK OUTPUTS IN ENGINEERING, FINANCIAL, OR SAFETY-CRITICAL DECISIONS. OWNER'S MAXIMUM
+AGGREGATE LIABILITY FOR ANY UNPAID EVALUATION SHALL NOT EXCEED ZERO DOLLARS ($0.00).
+
+2. REGULATED DATA EXCLUSION WARRANTY (NO ITAR / EAR / CLASSIFIED / PII / PHI)
+Any evaluator requesting or submitting a blinded graph warrants that it holds full legal
+rights to submit the workload and SHALL NOT submit ITAR-controlled, EAR-controlled,
+classified government, PII, PHI, or export-restricted data through software-blinded
+evaluation. Regulated or topology-classified workloads require a separately executed
+Hardware-Attested Confidential GPU (TEE) or On-Premise Sealed Appliance agreement.
+
+3. INTELLECTUAL PROPERTY RESERVATION & ANTI-PROBING CLAUSE
+All right, title, and interest in the XenoGeometry 5D solver architecture—including
+Patent Pending subject matter covered by three (3) U.S. Provisional Patent Applications
+filed in December 2026 by Jimmy Williams—remain the exclusive property of Owner. No
+solver binaries, shaders, or internal source files are transferred. Automated oracle
+extraction, parameter/threshold probing beyond authorized single-use evaluation tokens,
+or reverse-engineering attempts are strictly prohibited.
+
+4. STATUTORY SIMULATION CLASSIFICATION (35 U.S.C. § 112(a))
+All reported cut values, timings, throughput metrics, spin bitstrings, and receipts are
+Deterministic Offline GPU Coupled-Oscillator Simulations and are NOT quantum hardware
+measurements and NOT physical laboratory bench data.
